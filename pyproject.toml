@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iot-continual-learning"
+version = "0.1.0"
+description = "Continual Learning pipeline for IoT-23"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "torch",
+    "torchvision",
+    "torchaudio",
+    "numpy",
+    "pandas",
+    "scikit-learn",
+    "openpyxl"
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+exclude = ["cl_env*", "IOT23v2New*", "data*", "experiment_results*"]

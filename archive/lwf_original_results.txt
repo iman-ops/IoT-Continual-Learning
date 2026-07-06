@@ -1,0 +1,255 @@
+=== Logging enabled ===
+Output is saved to: old_lwf_iot23.txt
+Time: 2026-07-01 13:53:42.837153
+========================
+
+Using device: cpu
+Finished loading IoT-23 data (balanced_kenjiro)
+Train shape: (420000, 42)
+Test shape : (90000, 42)
+Val shape  : (90000, 42)
+Unique labels (train+test): [0 1 2 3 4 5]
+Min/Max label: 0 5
+DNN input_dim: 41
+Train class counts: [70000, 70000, 70000, 70000, 70000, 70000]
+Loss class weights : [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+
+========== START LWF-BASED CL (CUMULATIVE TASKS) ==========
+
+
+===== Training on Task 0 with cumulative classes [0, 1, 2] =====
+Training samples (balanced loader): 210000
+    Epoch 1/6 - Loss: 0.0084 (CE 0.0084 | KD 0.0000)
+    Epoch 2/6 - Loss: 0.0022 (CE 0.0022 | KD 0.0000)
+    Epoch 3/6 - Loss: 0.0018 (CE 0.0018 | KD 0.0000)
+    Epoch 4/6 - Loss: 0.0016 (CE 0.0016 | KD 0.0000)
+    Epoch 5/6 - Loss: 0.0019 (CE 0.0019 | KD 0.0000)
+    Epoch 6/6 - Loss: 0.0013 (CE 0.0013 | KD 0.0000)
+
+--- Evaluation: After Task 0 (CUMULATIVE classes [0, 1, 2]) ---
+Accuracy: 99.98%
+
+Classification Report (task-specific):
+              precision    recall  f1-score   support
+
+      benign     0.9999    1.0000    0.9999     15000
+       mirai     0.9999    0.9996    0.9998     15000
+      gafgyt     0.9997    0.9999    0.9998     15000
+
+    accuracy                         0.9998     45000
+   macro avg     0.9998    0.9998    0.9998     45000
+weighted avg     0.9998    0.9998    0.9998     45000
+
+
+Confusion Matrix:
+[[15000     0     0]
+ [    2 14994     4]
+ [    0     1 14999]]
+-----------------------------
+
+
+--- Evaluation: After Task 0 (FULL test 0..5) ---
+Accuracy: 49.99%
+
+Classification Report:
+              precision    recall  f1-score   support
+
+      benign     0.5717    1.0000    0.7275     15000
+       mirai     0.3075    0.9996    0.4704     15000
+      gafgyt     0.9993    0.9999    0.9996     15000
+      hajime     0.0000    0.0000    0.0000     15000
+       okiru     0.0000    0.0000    0.0000     15000
+     kenjiro     0.0000    0.0000    0.0000     15000
+
+    accuracy                         0.4999     90000
+   macro avg     0.3131    0.4999    0.3662     90000
+weighted avg     0.3131    0.4999    0.3662     90000
+
+
+Confusion Matrix:
+[[15000     0     0     0     0     0]
+ [    2 14994     4     0     0     0]
+ [    0     1 14999     0     0     0]
+ [11215  3785     0     0     0     0]
+ [   15 14980     5     0     0     0]
+ [    4 14994     2     0     0     0]]
+-----------------------------
+
+Updated teacher snapshot. Old classes now: [0, 1, 2]
+Current LR: 0.000500
+
+===== Training on Task 1 with cumulative classes [0, 1, 2, 3, 4] =====
+Training samples (balanced loader): 350000
+    Epoch 1/6 - Loss: 0.0139 (CE 0.0267 | KD 0.0085)
+    Epoch 2/6 - Loss: 0.0036 (CE 0.0045 | KD 0.0032)
+    Epoch 3/6 - Loss: 0.0027 (CE 0.0031 | KD 0.0025)
+    Epoch 4/6 - Loss: 0.0025 (CE 0.0028 | KD 0.0024)
+    Epoch 5/6 - Loss: 0.0022 (CE 0.0025 | KD 0.0021)
+    Epoch 6/6 - Loss: 0.0021 (CE 0.0020 | KD 0.0021)
+
+--- Evaluation: After Task 1 (CUMULATIVE classes [0, 1, 2, 3, 4]) ---
+Accuracy: 99.95%
+
+Classification Report (task-specific):
+              precision    recall  f1-score   support
+
+      benign     0.9981    1.0000    0.9991     15000
+       mirai     0.9999    0.9993    0.9996     15000
+      gafgyt     0.9993    0.9999    0.9996     15000
+      hajime     1.0000    0.9985    0.9993     15000
+       okiru     1.0000    0.9995    0.9998     15000
+
+    accuracy                         0.9995     75000
+   macro avg     0.9995    0.9995    0.9995     75000
+weighted avg     0.9995    0.9995    0.9995     75000
+
+
+Confusion Matrix:
+[[15000     0     0     0     0]
+ [    6 14990     4     0     0]
+ [    0     1 14999     0     0]
+ [   22     0     0 14978     0]
+ [    0     0     7     0 14993]]
+-----------------------------
+
+
+--- Evaluation: After Task 1 (FULL test 0..5) ---
+Accuracy: 83.29%
+
+Classification Report:
+              precision    recall  f1-score   support
+
+      benign     0.9978    1.0000    0.9989     15000
+       mirai     0.5327    0.9993    0.6950     15000
+      gafgyt     0.9991    0.9999    0.9995     15000
+      hajime     1.0000    0.9985    0.9993     15000
+       okiru     0.8905    0.9995    0.9419     15000
+     kenjiro     0.0000    0.0000    0.0000     15000
+
+    accuracy                         0.8329     90000
+   macro avg     0.7367    0.8329    0.7724     90000
+weighted avg     0.7367    0.8329    0.7724     90000
+
+
+Confusion Matrix:
+[[15000     0     0     0     0     0]
+ [    6 14990     4     0     0     0]
+ [    0     1 14999     0     0     0]
+ [   22     0     0 14978     0     0]
+ [    0     0     7     0 14993     0]
+ [    5 13148     3     0  1844     0]]
+-----------------------------
+
+Updated teacher snapshot. Old classes now: [0, 1, 2, 3, 4]
+Current LR: 0.000500
+
+===== Training on Task 2 with cumulative classes [0, 1, 2, 3, 4, 5] =====
+Training samples (balanced loader): 420000
+    Epoch 1/10 - Loss: 0.0100 (CE 0.0223 | KD 0.0047)
+    Epoch 2/10 - Loss: 0.0028 (CE 0.0042 | KD 0.0022)
+    Epoch 3/10 - Loss: 0.0021 (CE 0.0030 | KD 0.0017)
+    Epoch 4/10 - Loss: 0.0022 (CE 0.0029 | KD 0.0019)
+    Epoch 5/10 - Loss: 0.0017 (CE 0.0029 | KD 0.0012)
+    Epoch 6/10 - Loss: 0.0015 (CE 0.0029 | KD 0.0010)
+    Epoch 7/10 - Loss: 0.0014 (CE 0.0026 | KD 0.0009)
+    Epoch 8/10 - Loss: 0.0022 (CE 0.0029 | KD 0.0019)
+    Epoch 9/10 - Loss: 0.0012 (CE 0.0024 | KD 0.0007)
+    Epoch 10/10 - Loss: 0.0017 (CE 0.0027 | KD 0.0013)
+
+--- Evaluation: After Task 2 (CUMULATIVE classes [0, 1, 2, 3, 4, 5]) ---
+Accuracy: 99.95%
+
+Classification Report (task-specific):
+              precision    recall  f1-score   support
+
+      benign     0.9985    1.0000    0.9993     15000
+       mirai     0.9999    0.9990    0.9995     15000
+      gafgyt     0.9988    1.0000    0.9994     15000
+      hajime     0.9999    0.9986    0.9993     15000
+       okiru     1.0000    0.9995    0.9998     15000
+     kenjiro     0.9997    0.9998    0.9998     15000
+
+    accuracy                         0.9995     90000
+   macro avg     0.9995    0.9995    0.9995     90000
+weighted avg     0.9995    0.9995    0.9995     90000
+
+
+Confusion Matrix:
+[[15000     0     0     0     0     0]
+ [    1 14985    10     0     0     4]
+ [    0     0 15000     0     0     0]
+ [   21     0     0 14979     0     0]
+ [    0     0     7     0 14993     0]
+ [    0     1     1     1     0 14997]]
+-----------------------------
+
+
+--- Evaluation: After Task 2 (FULL test 0..5) ---
+Accuracy: 99.95%
+
+Classification Report:
+              precision    recall  f1-score   support
+
+      benign     0.9985    1.0000    0.9993     15000
+       mirai     0.9999    0.9990    0.9995     15000
+      gafgyt     0.9988    1.0000    0.9994     15000
+      hajime     0.9999    0.9986    0.9993     15000
+       okiru     1.0000    0.9995    0.9998     15000
+     kenjiro     0.9997    0.9998    0.9998     15000
+
+    accuracy                         0.9995     90000
+   macro avg     0.9995    0.9995    0.9995     90000
+weighted avg     0.9995    0.9995    0.9995     90000
+
+
+Confusion Matrix:
+[[15000     0     0     0     0     0]
+ [    1 14985    10     0     0     4]
+ [    0     0 15000     0     0     0]
+ [   21     0     0 14979     0     0]
+ [    0     0     7     0 14993     0]
+ [    0     1     1     1     0 14997]]
+-----------------------------
+
+Updated teacher snapshot. Old classes now: [0, 1, 2, 3, 4, 5]
+Current LR: 0.000250
+
+========== END OF LWF-BASED CL (CUMULATIVE TASKS) ==========
+
+
+--- Evaluation: Final Model (FULL test 0..5) ---
+Accuracy: 99.95%
+
+Classification Report:
+              precision    recall  f1-score   support
+
+      benign     0.9985    1.0000    0.9993     15000
+       mirai     0.9999    0.9990    0.9995     15000
+      gafgyt     0.9988    1.0000    0.9994     15000
+      hajime     0.9999    0.9986    0.9993     15000
+       okiru     1.0000    0.9995    0.9998     15000
+     kenjiro     0.9997    0.9998    0.9998     15000
+
+    accuracy                         0.9995     90000
+   macro avg     0.9995    0.9995    0.9995     90000
+weighted avg     0.9995    0.9995    0.9995     90000
+
+
+Confusion Matrix:
+[[15000     0     0     0     0     0]
+ [    1 14985    10     0     0     4]
+ [    0     0 15000     0     0     0]
+ [   21     0     0 14979     0     0]
+ [    0     0     7     0 14993     0]
+ [    0     1     1     1     0 14997]]
+-----------------------------
+
+Final Accuracy (FULL test): 99.95%
+
+Cumulative-task accuracies (main metric) after each task:
+  Task 0 classes [0, 1, 2]: 99.98%
+  Task 1 classes [0, 1, 2, 3, 4]: 99.95%
+  Task 2 classes [0, 1, 2, 3, 4, 5]: 99.95%
+
+LwF-based CL experiment finished.
+

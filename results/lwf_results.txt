@@ -1,0 +1,280 @@
+=== Logging enabled ===
+Output is saved to: lwf_iot23.txt
+Time: 2026-07-01 13:18:30.830235
+========================
+
+Using device: cpu
+Finished loading IoT-23 data (balanced_kenjiro)
+Train shape: (420000, 42)
+Test shape : (90000, 42)
+Val shape  : (90000, 42)
+Unique labels (train+test): [0 1 2 3 4 5]
+Min/Max label: 0 5
+DNN input_dim: 41
+
+>>> Computing initial random-weight baselines for Forward Transfer (FWT)...
+  Initial baseline accuracy for Task 0 (classes [0, 1, 2]): 7.84%
+  Initial baseline accuracy for Task 1 (classes [3, 4]): 0.05%
+  Initial baseline accuracy for Task 2 (classes [5]): 0.00%
+
+Train class counts: [70000, 70000, 70000, 70000, 70000, 70000]
+Loss class weights : [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+
+========== START LWF-BASED CL (CUMULATIVE TASKS) ==========
+
+
+===== Training on Task 0 with cumulative classes [0, 1, 2] =====
+Training samples (balanced loader): 210000
+    Epoch 1/6 - Loss: 0.0084 (CE 0.0084 | KD 0.0000)
+    Epoch 2/6 - Loss: 0.0023 (CE 0.0023 | KD 0.0000)
+    Epoch 3/6 - Loss: 0.0021 (CE 0.0021 | KD 0.0000)
+    Epoch 4/6 - Loss: 0.0016 (CE 0.0016 | KD 0.0000)
+    Epoch 5/6 - Loss: 0.0015 (CE 0.0015 | KD 0.0000)
+    Epoch 6/6 - Loss: 0.0013 (CE 0.0013 | KD 0.0000)
+
+--- Evaluation: After Task 0 (CUMULATIVE classes [0, 1, 2]) ---
+Accuracy: 99.97%
+
+Classification Report (task-specific):
+              precision    recall  f1-score   support
+
+      benign     0.9993    1.0000    0.9996     15000
+       mirai     1.0000    0.9991    0.9995     15000
+      gafgyt     0.9997    0.9999    0.9998     15000
+
+    accuracy                         0.9997     45000
+   macro avg     0.9997    0.9997    0.9997     45000
+weighted avg     0.9997    0.9997    0.9997     45000
+
+
+Confusion Matrix:
+[[15000     0     0]
+ [   10 14986     4]
+ [    1     0 14999]]
+-----------------------------
+
+
+--- Evaluation: After Task 0 (FULL test 0..5) ---
+Accuracy: 49.98%
+
+Classification Report:
+              precision    recall  f1-score   support
+
+      benign     0.4995    1.0000    0.6662     15000
+       mirai     0.3333    0.9991    0.4999     15000
+      gafgyt     0.9993    0.9999    0.9996     15000
+      hajime     0.0000    0.0000    0.0000     15000
+       okiru     0.0000    0.0000    0.0000     15000
+     kenjiro     0.0000    0.0000    0.0000     15000
+
+    accuracy                         0.4998     90000
+   macro avg     0.3054    0.4998    0.3610     90000
+weighted avg     0.3054    0.4998    0.3610     90000
+
+
+Confusion Matrix:
+[[15000     0     0     0     0     0]
+ [   10 14986     4     0     0     0]
+ [    1     0 14999     0     0     0]
+ [15000     0     0     0     0     0]
+ [   15 14981     4     0     0     0]
+ [    6 14992     2     0     0     0]]
+-----------------------------
+
+Updated teacher snapshot. Old classes now: [0, 1, 2]
+Current LR: 0.000500
+
+===== Training on Task 1 with cumulative classes [0, 1, 2, 3, 4] =====
+Training samples (balanced loader): 350000
+    Epoch 1/6 - Loss: 0.0122 (CE 0.0276 | KD 0.0056)
+    Epoch 2/6 - Loss: 0.0022 (CE 0.0037 | KD 0.0015)
+    Epoch 3/6 - Loss: 0.0018 (CE 0.0031 | KD 0.0012)
+    Epoch 4/6 - Loss: 0.0023 (CE 0.0033 | KD 0.0018)
+    Epoch 5/6 - Loss: 0.0015 (CE 0.0021 | KD 0.0013)
+    Epoch 6/6 - Loss: 0.0012 (CE 0.0019 | KD 0.0010)
+
+--- Evaluation: After Task 1 (CUMULATIVE classes [0, 1, 2, 3, 4]) ---
+Accuracy: 99.95%
+
+Classification Report (task-specific):
+              precision    recall  f1-score   support
+
+      benign     0.9980    1.0000    0.9990     15000
+       mirai     0.9998    0.9998    0.9998     15000
+      gafgyt     0.9996    0.9999    0.9998     15000
+      hajime     1.0000    0.9981    0.9991     15000
+       okiru     1.0000    0.9995    0.9998     15000
+
+    accuracy                         0.9995     75000
+   macro avg     0.9995    0.9995    0.9995     75000
+weighted avg     0.9995    0.9995    0.9995     75000
+
+
+Confusion Matrix:
+[[15000     0     0     0     0]
+ [    2 14997     1     0     0]
+ [    0     1 14999     0     0]
+ [   28     0     0 14972     0]
+ [    0     2     5     0 14993]]
+-----------------------------
+
+
+--- Evaluation: After Task 1 (FULL test 0..5) ---
+Accuracy: 83.29%
+
+Classification Report:
+              precision    recall  f1-score   support
+
+      benign     0.9977    1.0000    0.9989     15000
+       mirai     0.5327    0.9998    0.6951     15000
+      gafgyt     0.9995    0.9999    0.9997     15000
+      hajime     1.0000    0.9981    0.9991     15000
+       okiru     0.8905    0.9995    0.9419     15000
+     kenjiro     0.0000    0.0000    0.0000     15000
+
+    accuracy                         0.8329     90000
+   macro avg     0.7367    0.8329    0.7724     90000
+weighted avg     0.7367    0.8329    0.7724     90000
+
+
+Confusion Matrix:
+[[15000     0     0     0     0     0]
+ [    2 14997     1     0     0     0]
+ [    0     1 14999     0     0     0]
+ [   28     0     0 14972     0     0]
+ [    0     2     5     0 14993     0]
+ [    4 13151     1     0  1844     0]]
+-----------------------------
+
+Step 1 Intermediate BWT: 0.0002 | Intermediate FWT: -0.0005
+Updated teacher snapshot. Old classes now: [0, 1, 2, 3, 4]
+Current LR: 0.000500
+
+===== Training on Task 2 with cumulative classes [0, 1, 2, 3, 4, 5] =====
+Training samples (balanced loader): 420000
+    Epoch 1/10 - Loss: 0.0103 (CE 0.0260 | KD 0.0036)
+    Epoch 2/10 - Loss: 0.0029 (CE 0.0040 | KD 0.0024)
+    Epoch 3/10 - Loss: 0.0020 (CE 0.0030 | KD 0.0016)
+    Epoch 4/10 - Loss: 0.0018 (CE 0.0030 | KD 0.0013)
+    Epoch 5/10 - Loss: 0.0017 (CE 0.0024 | KD 0.0014)
+    Epoch 6/10 - Loss: 0.0016 (CE 0.0025 | KD 0.0012)
+    Epoch 7/10 - Loss: 0.0016 (CE 0.0025 | KD 0.0012)
+    Epoch 8/10 - Loss: 0.0017 (CE 0.0026 | KD 0.0013)
+    Epoch 9/10 - Loss: 0.0012 (CE 0.0022 | KD 0.0008)
+    Epoch 10/10 - Loss: 0.0014 (CE 0.0024 | KD 0.0010)
+
+--- Evaluation: After Task 2 (CUMULATIVE classes [0, 1, 2, 3, 4, 5]) ---
+Accuracy: 99.95%
+
+Classification Report (task-specific):
+              precision    recall  f1-score   support
+
+      benign     0.9981    1.0000    0.9991     15000
+       mirai     0.9991    0.9998    0.9995     15000
+      gafgyt     0.9999    0.9999    0.9999     15000
+      hajime     0.9999    0.9983    0.9991     15000
+       okiru     1.0000    0.9995    0.9998     15000
+     kenjiro     1.0000    0.9996    0.9998     15000
+
+    accuracy                         0.9995     90000
+   macro avg     0.9995    0.9995    0.9995     90000
+weighted avg     0.9995    0.9995    0.9995     90000
+
+
+Confusion Matrix:
+[[15000     0     0     0     0     0]
+ [    2 14997     1     0     0     0]
+ [    0     1 14999     0     0     0]
+ [   26     0     0 14974     0     0]
+ [    0     7     0     0 14993     0]
+ [    0     5     0     1     0 14994]]
+-----------------------------
+
+
+--- Evaluation: After Task 2 (FULL test 0..5) ---
+Accuracy: 99.95%
+
+Classification Report:
+              precision    recall  f1-score   support
+
+      benign     0.9981    1.0000    0.9991     15000
+       mirai     0.9991    0.9998    0.9995     15000
+      gafgyt     0.9999    0.9999    0.9999     15000
+      hajime     0.9999    0.9983    0.9991     15000
+       okiru     1.0000    0.9995    0.9998     15000
+     kenjiro     1.0000    0.9996    0.9998     15000
+
+    accuracy                         0.9995     90000
+   macro avg     0.9995    0.9995    0.9995     90000
+weighted avg     0.9995    0.9995    0.9995     90000
+
+
+Confusion Matrix:
+[[15000     0     0     0     0     0]
+ [    2 14997     1     0     0     0]
+ [    0     1 14999     0     0     0]
+ [   26     0     0 14974     0     0]
+ [    0     7     0     0 14993     0]
+ [    0     5     0     1     0 14994]]
+-----------------------------
+
+Step 2 Intermediate BWT: 0.0002 | Intermediate FWT: -0.0002
+Updated teacher snapshot. Old classes now: [0, 1, 2, 3, 4, 5]
+Current LR: 0.000250
+
+========== END OF LWF-BASED CL (CUMULATIVE TASKS) ==========
+
+
+--- Evaluation: Final Model (FULL test 0..5) ---
+Accuracy: 99.95%
+
+Classification Report:
+              precision    recall  f1-score   support
+
+      benign     0.9981    1.0000    0.9991     15000
+       mirai     0.9991    0.9998    0.9995     15000
+      gafgyt     0.9999    0.9999    0.9999     15000
+      hajime     0.9999    0.9983    0.9991     15000
+       okiru     1.0000    0.9995    0.9998     15000
+     kenjiro     1.0000    0.9996    0.9998     15000
+
+    accuracy                         0.9995     90000
+   macro avg     0.9995    0.9995    0.9995     90000
+weighted avg     0.9995    0.9995    0.9995     90000
+
+
+Confusion Matrix:
+[[15000     0     0     0     0     0]
+ [    2 14997     1     0     0     0]
+ [    0     1 14999     0     0     0]
+ [   26     0     0 14974     0     0]
+ [    0     7     0     0 14993     0]
+ [    0     5     0     1     0 14994]]
+-----------------------------
+
+Final Accuracy (FULL test): 99.95%
+
+Cumulative-task accuracies (main metric) after each task:
+  Task 0 classes [0, 1, 2]: 99.97%
+  Task 1 classes [0, 1, 2, 3, 4]: 99.95%
+  Task 2 classes [0, 1, 2, 3, 4, 5]: 99.95%
+
+============================================================
+   QUANTITATIVE CL METRICS SUMMARY FOR JOURNAL SUBMISSION
+============================================================
+
+Task Accuracy Matrix R (Rows = State after Task i, Cols = Performance on Task j):
+State		Eval T0		Eval T1		Eval T2
+Post-Task 0	99.97%		0.00%		0.00%
+Post-Task 1	99.99%		99.88%		0.00%
+Post-Task 2	99.99%		99.89%		99.96%
+
+Calculated Global Indices:
+  Backward Transfer (BWT)  : +0.0002  (Values >= 0 mean no forgetting / positive transfer)
+  Forward Transfer (FWT)   : -0.0002  (Values > 0 imply zero-shot forward boot-strapping)
+  Average Forgetting       : -0.0002  (Standardized measure of memory decay)
+============================================================
+
+
+LwF-based CL experiment finished.
+

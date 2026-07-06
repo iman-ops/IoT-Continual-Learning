@@ -1,0 +1,22 @@
+CLASS_ORDER:
+['benign', 'mirai', 'gafgyt', 'hajime', 'okiru', 'kenjiro']
+
+Counts BEFORE balancing:
+benign: 1001956
+mirai: 5179485
+gafgyt: 1000000
+hajime: 1000000
+okiru: 1000000
+kenjiro: 2000000
+
+Counts AFTER balancing cap:
+benign: 100000
+mirai: 100000
+gafgyt: 100000
+hajime: 100000
+okiru: 100000
+kenjiro: 100000
+
+TARGET_PER_FAMILY = 100000
+MAX_ROWS_PER_SCENARIO = 1000000
+EXTRACT_BENIGN_ONLY_FROM = ['CTU-IoT-Malware-Capture-1-1']
