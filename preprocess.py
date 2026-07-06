@@ -1,3 +1,4 @@
+# dataset: https://www.stratosphereips.org/datasets-iot23
 import numpy as np
 from torch.utils.data import TensorDataset
 from sklearn.preprocessing import StandardScaler
